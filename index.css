@@ -1,0 +1,194 @@
+/* calccss.css */
+
+:root {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --pink: #f472b6;
+  --red: #f87171;
+  --yellow: #facc15;
+  --hover: #1e293b;
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: var(--text);
+  font-family: var(--font);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 1rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+button {
+  background-color: var(--hover);
+  color: var(--text);
+  padding: 0.8rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+/* Individual button border colors */
+button.rock {
+  border: 2px solid var(--green);
+}
+button.paper {
+  border: 2px solid var(--blue);
+}
+button.scissors {
+  border: 2px solid var(--pink);
+}
+button.Reset {
+  border: 2px solid var(--red);
+}
+button.auto-play {
+  border: 2px solid var(--yellow);
+}
+
+/* Hover: flip border to white and bg to color */
+button.rock:hover {
+  background-color: var(--green);
+  color: #000;
+  border-color: var(--text);
+  box-shadow: 0 4px 20px rgba(74, 222, 128, 0.3);
+}
+button.paper:hover {
+  background-color: var(--blue);
+  color: #000;
+  border-color: var(--text);
+  box-shadow: 0 4px 20px rgba(96, 165, 250, 0.3);
+}
+button.scissors:hover {
+  background-color: var(--pink);
+  color: #000;
+  border-color: var(--text);
+  box-shadow: 0 4px 20px rgba(244, 114, 182, 0.3);
+}
+button.Reset:hover {
+  background-color: var(--red);
+  color: #000;
+  border-color: var(--text);
+  box-shadow: 0 4px 20px rgba(248, 113, 113, 0.3);
+}
+button.auto-play:hover {
+  background-color: var(--yellow);
+  color: #000;
+  border-color: var(--text);
+  box-shadow: 0 4px 20px rgba(250, 204, 21, 0.3);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Score & Output Styles */
+.output {
+  background-color: #1e293b;
+  padding: 1rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 300px;
+}
+
+.js-score {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+  color: #cbd5e1;
+}
+
+.js-moves {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  color: #e2e8f0;
+  font-weight: bold;
+}
+
+.js-result {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--green);
+  margin-top: 0.5rem;
+  animation: resultFade 0.4s ease-in-out;
+}
+
+@keyframes resultFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  button {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .output {
+    padding: 1rem;
+  }
+
+  .js-score,
+  .js-moves {
+    font-size: 1rem;
+  }
+
+  .js-result {
+    font-size: 1.5rem;
+  }
+}
+
+.yesno_button {
+  background-color: linear-gradient(135deg, #1e293b, #0f172a);
+  color: var(--text);
+  padding: 0.8rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.yesno_button:hover {
+  border: 2px solid #fffafa;
+  background-color: var(--text);
+  color: #000;
+  border-color: #ce0bff;
+  box-shadow: 0 4px 20px rgba(74, 222, 128, 0.3);
+}
+.yes-button {
+  margin-top: 10px;
+}
